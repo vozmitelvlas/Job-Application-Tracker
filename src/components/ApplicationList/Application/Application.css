@@ -1,0 +1,116 @@
+.application {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+}
+
+.application__position {
+    color: var(--text)
+}
+
+.application__company {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.company__logo {
+    border-radius: 50%;
+}
+
+.application__info {
+    display: flex;
+    align-items: center;
+    gap: 20px
+}
+
+.info__status {
+    padding: 10px 10px 10px 30px;
+    position: relative;
+    border-radius: 20px;
+    font-weight: 600;
+
+    &::before {
+        content: "";
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        top: 50%;
+        left: 10%;
+        transform: translateY(-50%);
+    }
+
+    &.Applied {
+        background-color: rgb(0 0 0 / 0.2);
+        color: rgb(86 86 86);
+
+        &::before {
+            background-color: rgb(86 86 86);
+        }
+    }
+
+    &.Interview {
+        background-color: rgb(74 126 232 / 0.2);
+        color: var(--accent);
+
+        &::before {
+            background-color: var(--accent);
+        }
+    }
+
+    &.Rejected {
+        background-color: rgb(253 1 1 / 0.2);
+        color: #d00101;
+
+        &::before {
+            background-color: #d00101;
+        }
+    }
+
+    &.Reviewed {
+        background-color: rgb(73 255 107 / 0.2);
+        color: #0cbe01;
+
+        &::before {
+            background-color: #0cbe01;
+        }
+    }
+}
+
+.info__btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 14px;
+    width: 10px;
+    position: relative;
+
+    span {
+        display: inline-block;
+    }
+
+    span, span::before, span::after {
+        background: var(--text);
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+    }
+
+    span::before {
+        position: absolute;
+        content: "";
+        top: 0;
+        transform: translateY(-50%) translateX(-50%);
+    }
+
+
+    span::after {
+        position: absolute;
+        content: "";
+        top: 100%;
+        transform: translateY(-50%) translateX(-50%);
+    }
+}
