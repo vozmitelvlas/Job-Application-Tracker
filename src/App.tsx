@@ -1,12 +1,14 @@
-import './App.css';
+import {Header} from "@/components";
 
-function App() {
-
+export const App = () => {
     return (
-        <>
-            awdawd
-        </>
-    );
-}
+        <main className="main">
+            <div className="container">
+                <div className="main__grid">
+                    <Header/>
 
-export default App;
+                </div>
+            </div>
+        </main>
+    );
+};
