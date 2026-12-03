@@ -1,0 +1,21 @@
+.application__form {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    align-self: start;
+    margin-top: 20px;
+}
+
+.form__content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 100%;
+    padding-top: 20px;
+
+    label {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+}

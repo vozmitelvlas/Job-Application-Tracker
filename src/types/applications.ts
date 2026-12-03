@@ -5,10 +5,12 @@ export type ApplicationStatus =
     | 'Reviewed';
 
 export interface Application {
-    id: number,
+    id: string,
     company: string,
     domain: string,
     position: string,
     status: ApplicationStatus,
     date: string,
 }
+
+export type NewApplication = Omit<Application, 'id' | 'domain'>;

@@ -1,12 +1,16 @@
-import {Application} from "@/components/ApplicationList/Application/Application.tsx";
+import type {ApplicationStatus, Application as ApplicationT} from "@/types";
+import {Application} from "./Application/Application.tsx";
 import {StatusFilter} from "./StatusFilter/StatusFilter";
-import type {ApplicationStatus} from "@/types";
-import {mockApplications} from "@/data";
 import {useState} from "react";
 import "./ApplicationList.css";
 
-export const ApplicationList = () => {
-    const [applications] = useState(mockApplications);
+interface ApplicationListProps {
+    applications: ApplicationT[];
+}
+
+export const ApplicationList = (props: ApplicationListProps) => {
+    const {applications} = props;
+
     const [status, setStatus] = useState<'All' | ApplicationStatus>('All');
 
     const filteredApplications = status !== 'All'
