@@ -2,7 +2,7 @@ import type {Application} from '@/types';
 
 export const mockApplications: Application[] = [
     {
-        id: 1,
+        id: '1',
         company: 'Google',
         domain: 'google.com',
         position: 'Frontend Developer',
@@ -10,7 +10,7 @@ export const mockApplications: Application[] = [
         date: '2026-11-28',
     },
     {
-        id: 2,
+        id: '2',
         company: 'Yandex',
         domain: 'ya.ru',
         position: 'Middle React Developer',
@@ -18,7 +18,7 @@ export const mockApplications: Application[] = [
         date: '2026-11-25',
     },
     {
-        id: 3,
+        id: '3',
         company: 'Spotify',
         domain: 'open.spotify.com',
         position: 'Junior Frontend Developer',
@@ -26,7 +26,7 @@ export const mockApplications: Application[] = [
         date: '2026-11-22',
     },
     {
-        id: 4,
+        id: '4',
         company: 'JetBrains',
         domain: 'jetbrains.com',
         position: 'Frontend Engineer',
@@ -34,7 +34,7 @@ export const mockApplications: Application[] = [
         date: '2026-11-19',
     },
     {
-        id: 5,
+        id: '5',
         company: 'Avito',
         domain: 'avito.com',
         position: 'React Developer',
@@ -42,7 +42,7 @@ export const mockApplications: Application[] = [
         date: '2026-11-15',
     },
     {
-        id: 6,
+        id: '6',
         company: 'VK',
         domain: 'vk.ru',
         position: 'Frontend Developer',
