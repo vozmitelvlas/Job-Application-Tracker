@@ -10,9 +10,9 @@ export const App = () => {
         setApplications(prev => ([
             ...prev,
             {
+                ...values,
                 id: crypto.randomUUID(),
                 domain: '',
-                ...values,
             }
         ]));
     };
