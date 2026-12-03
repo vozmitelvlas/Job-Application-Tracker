@@ -7,12 +7,16 @@ export const Application = (props: ApplicationProps) => {
     return (
         <div className="application box">
             <div className="application__company">
-                <img className="company__logo"
-                     src={`https://www.google.com/s2/favicons?domain=${domain}&sz=128`}
-                     alt={`${company} logo`}
-                     width={48}
-                     height={48}
-                />
+                {domain ?
+                    <img className="company__logo"
+                         src={`https://www.google.com/s2/favicons?domain=${domain}&sz=128`}
+                         alt={`${company} logo`}
+                         width={48}
+                         height={48}
+                    />
+                    : <div className="company__logo-default">{company[0]}</div>
+                }
+
 
                 <div className="company__title">
                     <h3 className="title-3">{company}</h3>
