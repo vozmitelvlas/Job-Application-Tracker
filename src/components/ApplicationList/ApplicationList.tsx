@@ -1,4 +1,4 @@
-import type {ApplicationStatus, Application as ApplicationT} from "@/types";
+import type {ApplicationStatus, Application as ApplicationT} from "@/entities";
 import {Application} from "./Application/Application.tsx";
 import {StatusFilter} from "./StatusFilter/StatusFilter";
 import {useState} from "react";
@@ -11,10 +11,10 @@ interface ApplicationListProps {
 export const ApplicationList = (props: ApplicationListProps) => {
     const {applications} = props;
 
-    const [status, setStatus] = useState<'All' | ApplicationStatus>('All');
+    const [status, setStatus] = useState<'all' | ApplicationStatus>('all');
 
-    const filteredApplications = status !== 'All'
-        ? applications.filter(item => item.status === status)
+    const filteredApplications = status !== 'all'
+        ? applications.filter(item => item.status.status === status)
         : applications;
 
     return (

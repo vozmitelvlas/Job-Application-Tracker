@@ -1,7 +1,7 @@
+import type {ApplicationStatus} from "@/entities";
 import './StatusFilter.css';
-import type {ApplicationStatus} from "@/types";
 
-export type StatusFilterValue = 'All' | ApplicationStatus;
+export type StatusFilterValue = 'all' | ApplicationStatus;
 
 interface StatusFilterProps {
     value: StatusFilterValue;
@@ -19,11 +19,12 @@ export const StatusFilter = ({value, handleSelect}: StatusFilterProps) => {
                 id="status-filter"
                 className="box"
             >
-                <option value="All">All statuses</option>
-                <option value="Applied">Applied</option>
-                <option value="Interview">Interview</option>
-                <option value="Rejected">Rejected</option>
-                <option value="Reviewed">Reviewed</option>
+                <option value="all">all statuses</option>
+                <option value="offer">offer</option>
+                <option value="withdrawn">withdrawn</option>
+                <option value="interview">interview</option>
+                <option value="rejected">rejected</option>
+                <option value="sent">sent</option>
             </select>
         </div>
     );

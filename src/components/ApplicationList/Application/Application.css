@@ -42,7 +42,7 @@
         transform: translateY(-50%);
     }
 
-    &.Applied {
+    &.sent {
         background-color: rgb(0 0 0 / 0.2);
         color: rgb(86 86 86);
 
@@ -51,7 +51,7 @@
         }
     }
 
-    &.Interview {
+    &.interview {
         background-color: rgb(74 126 232 / 0.2);
         color: var(--accent);
 
@@ -60,7 +60,7 @@
         }
     }
 
-    &.Rejected {
+    &.rejected {
         background-color: rgb(253 1 1 / 0.2);
         color: #d00101;
 
@@ -69,12 +69,21 @@
         }
     }
 
-    &.Reviewed {
+    &.offer {
         background-color: rgb(73 255 107 / 0.2);
         color: #0cbe01;
 
         &::before {
             background-color: #0cbe01;
+        }
+    }
+
+    &.withdrawn {
+        background-color: rgb(255 126 0 / 0.2);
+        color: #a15400;
+
+        &::before {
+            background-color: #a15400;
         }
     }
 }
