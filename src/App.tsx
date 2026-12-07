@@ -1,11 +1,17 @@
 import {ApplicationForm, ApplicationList, Header} from "@/components";
 import type {ApplicationId, VacancyId} from "@/entities/ids.ts";
 import type {Application, NewApplication} from "@/entities";
-import {mockApplications} from "@/data";
-import {useState} from "react";
+import {useEffect, useState} from "react";
+import {InMemoryApplicationRepository} from "@/repositories";
+
+const repository = new InMemoryApplicationRepository();
 
 export const App = () => {
-    const [applications, setApplications] = useState<Application[]>(mockApplications);
+    const [applications, setApplications] = useState<Application[]>([]);
+
+    useEffect(() => {
+        repository.getAll().then(setApplications);
+    }, []);
 
     const onAddApplication = (values: NewApplication) => {
         setApplications(prev => ([
