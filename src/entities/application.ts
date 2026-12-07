@@ -30,7 +30,7 @@ export const getStatusLabel = (state: ApplicationState) => {
         case "offer":
             return `${state.salary} / month`;
         case "interview":
-            return `Interview process stage ${state.stage} at ${state.interviewAt}`;
+            return `Interview process stage ${state.stage} at ${state.interviewAt.toLocaleDateString()}`;
         case 'rejected':
             return state.reason ? `${state.reason}` : '-';
         case "withdrawn":
