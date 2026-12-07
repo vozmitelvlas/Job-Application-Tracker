@@ -32,7 +32,7 @@ export const App = () => {
     return (
         <main className="main">
             <div className="container">
-                <div className="main__grid box">
+                <div className="box main__grid">
                     <Header/>
                     <ApplicationList applications={applications}/>
                     <ApplicationForm onAddApplication={onAddApplication}/>
