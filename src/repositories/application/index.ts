@@ -1,5 +1,5 @@
-export * from "./application.mapper.ts";
-export * from "./application.dto.ts";
+export * from "../../shared/mappers/application.mapper.ts";
+export * from "../../entities/application/application.dto.ts";
 
 import type {ApplicationId} from "@/entities/ids.ts";
 import type {Application} from "@/entities";
