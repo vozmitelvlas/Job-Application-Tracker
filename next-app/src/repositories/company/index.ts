@@ -28,3 +28,5 @@ export class InMemoryCompanyRepository implements CompanyRepository {
         );
     }
 }
+
+export const companyRepository = new InMemoryCompanyRepository();

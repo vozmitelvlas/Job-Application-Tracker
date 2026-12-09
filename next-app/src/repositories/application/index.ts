@@ -15,7 +15,7 @@ export interface ApplicationRepository {
     remove(id: ApplicationId): Promise<void>;
 }
 
-export class InMemoryApplicationRepository implements ApplicationRepository {
+class InMemoryApplicationRepository implements ApplicationRepository {
     private applications: Application[];
 
     constructor() {
@@ -59,3 +59,6 @@ export class InMemoryApplicationRepository implements ApplicationRepository {
         );
     }
 }
+
+
+export const applicationRepository = new InMemoryApplicationRepository();
