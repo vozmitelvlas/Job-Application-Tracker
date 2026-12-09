@@ -1,0 +1,16 @@
+.applicationContent {
+    display: grid;
+    gap: 20px;
+    padding: 20px;
+
+    .list {
+        display: grid;
+        gap: 10px;
+    }
+}
+
+.application__list--caption {
+    color: var(--text);
+    font-size: 14px;
+}
+

@@ -1,7 +1,7 @@
 import {Montserrat} from "next/font/google";
 import type {Metadata} from "next";
 import "./globals.css";
-import "./common.css";
+import "./layout.css";
 
 
 export const metadata: Metadata = {
@@ -20,7 +20,11 @@ export default function RootLayout({children}: LayoutProps<"/">) {
     return (
         <html lang="en" className={`${montserrat.className}`}>
         <body>
-        <main>{children}</main>
+        <main className="main">
+            {/*header*/}
+            {children}
+            {/*    footer*/}
+        </main>
         </body>
         </html>
     );
