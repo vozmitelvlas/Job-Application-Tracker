@@ -1,8 +1,11 @@
 import {mockCompanies} from "@/data/mockCompanies";
+import type {CompanyId} from "@/entities/ids";
 import {Company} from "@/entities";
 
 interface CompanyRepository {
     getAll(): Promise<Company[]>;
+
+    getById(id: CompanyId): Promise<Company | undefined>;
 }
 
 export class InMemoryCompanyRepository implements CompanyRepository {
@@ -12,7 +15,16 @@ export class InMemoryCompanyRepository implements CompanyRepository {
         this.companies = [...mockCompanies];
     }
 
-    async getAll(): Promise<Company[]> {
+    getAll(): Promise<Company[]> {
         return new Promise(resolve => setTimeout(() => resolve(this.companies), 300));
+    }
+
+    getById(id: CompanyId): Promise<Company | undefined> {
+        return new Promise(resolve =>
+            setTimeout(() => {
+                const company = this.companies.find(company => company.id === id);
+                resolve(company);
+            }, 300)
+        );
     }
 }

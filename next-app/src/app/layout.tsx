@@ -1,27 +1,27 @@
-import {Geist, Geist_Mono} from "next/font/google";
+import {Montserrat} from "next/font/google";
 import type {Metadata} from "next";
 import "./globals.css";
 import "./common.css";
 
-const geistSans = Geist({
-    variable: "--font-geist-sans",
-    subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-    variable: "--font-geist-mono",
-    subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
     title: "Response tracker",
-    description: "for searching a dream job",
+    description: "Platform for managing job application responses",
 };
+
+const montserrat = Montserrat({
+    subsets: ['latin', 'cyrillic'],
+    weight: ['400', '500', '600', '700'],
+    display: 'swap',
+});
+
 
 export default function RootLayout({children}: LayoutProps<"/">) {
     return (
-        <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-        <body>{children}</body>
+        <html lang="en" className={`${montserrat.className}`}>
+        <body>
+        <main>{children}</main>
+        </body>
         </html>
     );
 }
