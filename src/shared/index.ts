@@ -1,1 +1,1 @@
-export * from "./mappers/application.mapper.ts";
+export * from "./mappers/application.mapper";

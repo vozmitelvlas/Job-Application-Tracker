@@ -1,5 +1,5 @@
-export * from "../../shared/mappers/application.mapper.ts";
-export * from "../../entities/application/application.dto.ts";
+export * from "../../shared/mappers/application.mapper";
+export * from "../../entities/application/application.dto";
 
 import type {ApplicationId} from "@/entities/ids.ts";
 import type {Application} from "@/entities";
@@ -15,7 +15,7 @@ export interface ApplicationRepository {
     remove(id: ApplicationId): Promise<void>;
 }
 
-export class InMemoryApplicationRepository implements ApplicationRepository {
+class InMemoryApplicationRepository implements ApplicationRepository {
     private applications: Application[];
 
     constructor() {
@@ -59,3 +59,6 @@ export class InMemoryApplicationRepository implements ApplicationRepository {
         );
     }
 }
+
+
+export const applicationRepository = new InMemoryApplicationRepository();

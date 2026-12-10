@@ -11,10 +11,11 @@
     padding: 10px;
 }
 
-.main__grid {
-    display: grid;
-    grid-template-columns: 1fr 0.6fr;
-    grid-template-rows: 100px 1fr;
+.main {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 20px;
 }
 
 .title-1 {
@@ -47,4 +48,16 @@
 .text {
     color: var(--text);
     font-size: 14px;
+}
+
+.link {
+    padding: 5px 10px;
+    background-color: rgb(0 0 0 / 0.14);
+    border-radius: 10px;
+
+    transition: all 0.2s;
+
+    &:hover {
+        opacity: 0.5;
+    }
 }

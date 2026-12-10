@@ -1,8 +1,9 @@
-import type {ApplicationStatus, Application as ApplicationT} from "@/entities";
-import {Application} from "./Application/Application.tsx";
-import {StatusFilter} from "./StatusFilter/StatusFilter";
+'use client';
 import {useState} from "react";
-import "./ApplicationList.css";
+import {Application} from "./Application/Application";
+import {StatusFilter} from "./StatusFilter/StatusFilter";
+import type {ApplicationStatus, Application as ApplicationT} from "@/entities";
+import styles from "./ApplicationList.module.css";
 
 interface ApplicationListProps {
     applications: ApplicationT[];
@@ -18,10 +19,10 @@ export const ApplicationList = (props: ApplicationListProps) => {
         : applications;
 
     return (
-        <section className="application__list">
+        <section className={styles.applicationContent}>
             <StatusFilter value={status} handleSelect={setStatus}/>
 
-            <ul className="list">
+            <ul className={styles.list}>
                 {filteredApplications.map(item => (
                     <li key={item.id}>
                         <Application
@@ -30,10 +31,6 @@ export const ApplicationList = (props: ApplicationListProps) => {
                     </li>
                 ))}
             </ul>
-
-            <div className="application__list--caption">
-                Showing 1-{filteredApplications.length} of {filteredApplications.length} applications
-            </div>
         </section>
     );
 };

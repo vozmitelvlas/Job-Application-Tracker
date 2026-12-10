@@ -5,13 +5,13 @@
     padding: 10px 20px;
 }
 
-.application__content {
+.applicationContent {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 15px;
 }
 
-.application__status {
+.applicationStatus {
     display: flex;
     gap: 10px;
 
@@ -36,7 +36,7 @@
     }
 }
 
-.application__status-styled {
+.applicationStatusStyled {
     span {
         padding: 5px 10px;
         position: relative;

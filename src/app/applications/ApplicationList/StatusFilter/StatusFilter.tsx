@@ -1,5 +1,5 @@
 import type {ApplicationStatus} from "@/entities";
-import './StatusFilter.css';
+import styles from './StatusFilter.module.css';
 
 export type StatusFilterValue = 'all' | ApplicationStatus;
 
@@ -10,7 +10,7 @@ interface StatusFilterProps {
 
 export const StatusFilter = ({value, handleSelect}: StatusFilterProps) => {
     return (
-        <div className="status-filter">
+        <div className={styles.statusFilter}>
             <span>Filter by status:</span>
             <select
                 value={value}
