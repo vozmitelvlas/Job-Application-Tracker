@@ -6,4 +6,5 @@ export interface Company {
     city: string,
     domain?: string,
     website?: string,
+    logoUrl: string,
 }

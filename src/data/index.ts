@@ -1,1 +1,1 @@
-export * from "./mockApplications.ts";
+export * from "./mockApplications";
