@@ -1,4 +1,4 @@
-import {mockCompanies} from "@/data/mockCompanies";
+import {mockCompanies} from "../../../../server/src/data/mockCompanies";
 import type {CompanyId} from "@/entities/ids";
 import {Company} from "@/entities";
 

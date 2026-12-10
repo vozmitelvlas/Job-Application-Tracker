@@ -3,7 +3,7 @@ export * from "../../entities/application/application.dto";
 
 import type {ApplicationId} from "@/entities/ids.ts";
 import type {Application} from "@/entities";
-import {mockApplications} from "@/data";
+import {mockApplications} from "../../../../server/src/data";
 
 export interface ApplicationRepository {
     getAll(): Promise<Application[]>;
