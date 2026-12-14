@@ -1,4 +1,6 @@
 import type {ApplicationId, VacancyId} from "@/entities/ids.ts";
+import {formatDate} from "@/shared";
+import {ApplicationDto} from "../../../../shared";
 
 export type ApplicationStatus =
     | 'sent'
@@ -14,7 +16,7 @@ export interface Application {
     createdAt: Date,
 }
 
-export type NewApplication = Omit<Application, 'id'>;
+export type CreateApplication = Omit<Application, 'id' | 'createdAt'>;
 
 export type ApplicationState =
     | { status: 'sent'; sentAt: Date }
@@ -26,11 +28,11 @@ export type ApplicationState =
 export const getStatusLabel = (state: ApplicationState) => {
     switch (state.status) {
         case "sent":
-            return `Sent at ${state.sentAt.toLocaleDateString()}`;
+            return `Sent at ${formatDate(state.sentAt)}`;
         case "offer":
             return `${state.salary} / month`;
         case "interview":
-            return `Interview process stage ${state.stage} at ${state.interviewAt.toLocaleDateString()}`;
+            return `Interview process stage ${state.stage} at ${formatDate(state.interviewAt)}`;
         case 'rejected':
             return state.reason ? `${state.reason}` : '-';
         case "withdrawn":

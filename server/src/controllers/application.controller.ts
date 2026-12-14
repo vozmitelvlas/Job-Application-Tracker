@@ -1,6 +1,6 @@
 import {FastifyReply, FastifyRequest} from "fastify";
-import {CreateApplicationDto} from "../../../shared";
 import {ApplicationService} from "../services/application.service";
+import {ApplicationStatusSchema, CreateApplicationDto, CreateApplicationSchema} from "../../../shared";
 
 export class ApplicationController {
     constructor(
@@ -25,6 +25,15 @@ export class ApplicationController {
     };
 
     create = async (request: FastifyRequest<{ Body: CreateApplicationDto }>, reply: FastifyReply) => {
+        const result = CreateApplicationSchema.safeParse(request.body);
+        console.log(request.body);
+
+        if (!result.success)
+            return reply.code(400).send({
+                message: 'Validation error',
+                errors: result.error.issues,
+            });
+
         const application = await this.service.create(request.body);
 
         return reply.code(201).send(application);
@@ -40,5 +49,23 @@ export class ApplicationController {
         await this.service.remove(id);
 
         return reply.code(204).send();
+    };
+
+    updateStatus = async (request: FastifyRequest<{ Params: { id: string }; Body: unknown }>, reply: FastifyReply) => {
+        const result = ApplicationStatusSchema.safeParse(request.body);
+
+        if (!result.success)
+            return reply.code(400).send({
+                message: 'Validation error',
+                errors: result.error.issues,
+            });
+
+        const updateResult = await this.service.updateStatus(request.params.id, result.data);
+
+        if (!updateResult.success) {
+            return reply.code(404).send({message: 'Application not found'});
+        }
+
+        return reply.code(200).send(updateResult.application);
     };
 }

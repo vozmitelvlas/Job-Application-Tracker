@@ -1,3 +1,6 @@
+import {z} from 'zod';
+import {ApplicationSchema, ApplicationStatusSchema, CreateApplicationSchema} from "./schemas/application.schema";
+
 type ForbiddenObjects = | Date | never[] | ((...args: never[]) => never);
 
 type StrictObject<T> = T extends object ? T extends ForbiddenObjects ? T : DeepPartial<T> : T
@@ -11,3 +14,9 @@ export type MyPick<T, R extends keyof T> = {
 }
 
 export type MyReturnType<T> = T extends (...args: never[]) => infer R ? R : never
+
+export type ApplicationDto = z.infer<typeof ApplicationSchema>;
+
+export type CreateApplicationDto = z.infer<typeof CreateApplicationSchema>
+
+export type ApplicationStatusDto = z.infer<typeof ApplicationStatusSchema>

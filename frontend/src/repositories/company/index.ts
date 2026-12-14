@@ -1,6 +1,6 @@
-import {mockCompanies} from "../../../../server/src/data/mockCompanies";
-import type {CompanyId} from "@/entities/ids";
 import {Company} from "@/entities";
+import {mockCompanies} from "@/data";
+import type {CompanyId} from "@/entities/ids";
 
 interface CompanyRepository {
     getAll(): Promise<Company[]>;

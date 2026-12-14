@@ -1,4 +1,4 @@
-import {ApplicationDto, CreateApplicationDto} from "../../../shared";
+import {ApplicationDto, CreateApplicationDto, ApplicationStatusDto} from "../../../shared";
 
 export interface IApplicationRepository {
     getAll(): Promise<ApplicationDto[]>;
@@ -8,4 +8,6 @@ export interface IApplicationRepository {
     save(app: CreateApplicationDto): Promise<ApplicationDto>;
 
     remove(id: string): Promise<void>;
+
+    updateStatus(id: string, status: ApplicationStatusDto): Promise<ApplicationDto | undefined>;
 }

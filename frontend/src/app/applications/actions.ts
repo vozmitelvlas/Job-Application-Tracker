@@ -2,9 +2,10 @@
 
 import {revalidatePath} from 'next/cache';
 import {ApplicationState} from "@/entities";
-import {applicationRepository} from "@/repositories";
-import {ApplicationId, VacancyId} from "@/entities/ids";
+import {apiApplicationRepository} from "@/repositories";
+import {VacancyId} from "@/entities/ids";
 import {isApplicationStatus, isValidDate} from "@/types";
+import {toCreateApplicationDto} from "@/shared";
 
 export async function createApplication(formData: FormData) {
     const status = formData.get('status') as unknown;
@@ -57,9 +58,7 @@ export async function createApplication(formData: FormData) {
             break;
     }
 
-    await applicationRepository.save({
-        id: crypto.randomUUID() as ApplicationId,
-        createdAt: new Date(createdAt),
+    await apiApplicationRepository.save({
         status: state,
         vacancyId: '9' as VacancyId,
     });

@@ -32,10 +32,3 @@ export const ApplicationSchema = CreateApplicationSchema.extend({
     id: z.string(),
     created_at: z.string().datetime(),
 });
-
-
-export type ApplicationDto = z.infer<typeof ApplicationSchema>;
-
-export type CreateApplicationDto = z.infer<typeof CreateApplicationSchema>
-
-export type ApplicationState = z.infer<typeof ApplicationStatusSchema>
