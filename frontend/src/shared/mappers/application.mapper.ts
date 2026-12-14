@@ -1,22 +1,22 @@
-import type {ApplicationDto, ApplicationStateDto} from "@/repositories";
-import type {ApplicationId, VacancyId} from "@/entities/ids.ts";
 import type {Application, ApplicationState} from "@/entities";
+import type {ApplicationId, VacancyId} from "@/entities/ids.ts";
+import type {ApplicationDto, ApplicationStatusDto, CreateApplicationDto} from "../../../../shared";
 
 export const toApplication = (dto: ApplicationDto): Application => ({
     id: dto.id as ApplicationId,
     vacancyId: dto.vacancy_id as VacancyId,
-    status: toApplicationState(dto.status),
+    status: toApplicationStatus(dto.status),
     createdAt: new Date(dto.created_at),
 });
 
 export const toApplicationDto = (application: Application): ApplicationDto => ({
     id: application.id,
     vacancy_id: application.vacancyId,
-    status: toApplicationStateDto(application.status),
+    status: toApplicationStatusDto(application.status),
     created_at: application.createdAt.toISOString(),
 });
 
-export const toApplicationState = (dtoState: ApplicationStateDto): ApplicationState => {
+export const toApplicationStatus = (dtoState: ApplicationStatusDto): ApplicationState => {
     switch (dtoState.status) {
         case "withdrawn":
             return {
@@ -48,7 +48,7 @@ export const toApplicationState = (dtoState: ApplicationStateDto): ApplicationSt
     }
 };
 
-export const toApplicationStateDto = (state: ApplicationState): ApplicationStateDto => {
+export const toApplicationStatusDto = (state: ApplicationState): ApplicationStatusDto => {
     switch (state.status) {
         case "withdrawn":
             return {
@@ -79,3 +79,10 @@ export const toApplicationStateDto = (state: ApplicationState): ApplicationState
         }
     }
 };
+
+export function toCreateApplicationDto(application: Pick<Application, 'vacancyId' | 'status'>): CreateApplicationDto {
+    return {
+        vacancy_id: application.vacancyId,
+        status: toApplicationStatusDto(application.status),
+    };
+}

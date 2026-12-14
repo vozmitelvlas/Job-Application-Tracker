@@ -1,19 +1,7 @@
-export * from "../../shared/mappers/application.mapper";
-export * from "../../entities/application/application.dto";
-
-import type {ApplicationId} from "@/entities/ids.ts";
-import type {Application} from "@/entities";
-import {mockApplications} from "../../../../server/src/data";
-
-export interface ApplicationRepository {
-    getAll(): Promise<Application[]>;
-
-    getById(id: ApplicationId): Promise<Application | undefined>;
-
-    save(app: Application): Promise<void>;
-
-    remove(id: ApplicationId): Promise<void>;
-}
+import {Application} from "@/entities";
+import {mockApplications} from "@/data";
+import {ApplicationId} from "@/entities/ids";
+import {ApplicationRepository} from "@/repositories/application/application.repository.interface";
 
 class InMemoryApplicationRepository implements ApplicationRepository {
     private applications: Application[];
@@ -59,6 +47,3 @@ class InMemoryApplicationRepository implements ApplicationRepository {
         );
     }
 }
-
-
-export const applicationRepository = new InMemoryApplicationRepository();

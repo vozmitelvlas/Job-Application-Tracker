@@ -1,4 +1,4 @@
-import {ApplicationDto, CreateApplicationDto} from '../../../shared';
+import {ApplicationDto, ApplicationStatusDto, CreateApplicationDto} from '../../../shared';
 import {IApplicationRepository} from "../repositories/IApplicationRepository";
 
 export class ApplicationService {
@@ -21,5 +21,25 @@ export class ApplicationService {
 
     async remove(id: string): Promise<void> {
         return this.repository.remove(id);
+    }
+
+    async updateStatus(id: string, status: ApplicationStatusDto):
+        Promise<
+            | { success: true; application: ApplicationDto }
+            | { success: false; reason: 'not-found' }
+        > {
+        const current = await this.repository.getById(id);
+
+        if (!current) {
+            return {success: false, reason: 'not-found'};
+        }
+
+        const updated = await this.repository.updateStatus(id, status);
+
+        if (!updated) {
+            return {success: false, reason: 'not-found'};
+        }
+
+        return {success: true, application: updated};
     }
 }

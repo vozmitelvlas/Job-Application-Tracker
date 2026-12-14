@@ -12,4 +12,5 @@ export async function applicationRoutes(app: FastifyInstance) {
     app.get('/applications/:id', controller.getById);
     app.post('/applications', controller.create);
     app.delete('/applications/:id', controller.remove);
+    app.patch('/applications/:id/status', controller.updateStatus);
 }

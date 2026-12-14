@@ -1,32 +1,49 @@
+import {ApplicationStatusDto, ApplicationDto} from "../../../shared";
 import {mockApplications} from "../data/mockApplications.js";
 import {IApplicationRepository} from "./IApplicationRepository";
 
 export class InMemoryApplicationRepository implements IApplicationRepository {
+    private applications: ApplicationDto[];
+
+    constructor() {
+        this.applications = mockApplications;
+    }
+
     async getAll() {
-        return mockApplications;
+        return this.applications;
     }
 
     async getById(id: string) {
-        return mockApplications.find((app) => app.id === id);
+        return this.applications.find((app) => app.id === id);
     }
 
-    async save(application: Omit<(typeof mockApplications)[number], 'id' | 'created_at'>) {
+    async save(application: Omit<(typeof this.applications)[number], 'id' | 'created_at'>) {
         const savedApp = {
             ...application,
             id: crypto.randomUUID(),
             created_at: new Date().toLocaleDateString('ru-Ru'),
         };
 
-        mockApplications.push(savedApp);
+        this.applications.push(savedApp);
 
         return savedApp;
     }
 
     async remove(id: string) {
-        const index = mockApplications.findIndex((app) => app.id === id);
+        const index = this.applications.findIndex((app) => app.id === id);
 
         if (index !== -1) {
             mockApplications.splice(index, 1);
         }
+    }
+
+    async updateStatus(id: string, status: ApplicationStatusDto): Promise<ApplicationDto | undefined> {
+        const application = await this.getById(id);
+
+        if (!application) return undefined;
+
+        application.status = status;
+
+        return application;
     }
 }
