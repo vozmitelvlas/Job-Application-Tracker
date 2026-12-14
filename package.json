@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/vozmitelvlas/Job-Application-Tracker#readme",
   "dependencies": {
+    "@fastify/cors": "^11.4.3",
     "zod": "^4.6.7"
   }
 }
