@@ -32,3 +32,7 @@ export const ApplicationSchema = CreateApplicationSchema.extend({
     id: z.string(),
     created_at: z.string().datetime(),
 });
+
+export const IdApplicationSchema = z.object({
+    id: z.string().min(1, 'ID is required'),
+});
