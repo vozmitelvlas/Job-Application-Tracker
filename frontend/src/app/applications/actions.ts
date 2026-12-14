@@ -1,11 +1,9 @@
 'use server';
-
+import {VacancyId} from "@/entities/ids";
 import {revalidatePath} from 'next/cache';
 import {ApplicationState} from "@/entities";
 import {apiApplicationRepository} from "@/repositories";
-import {VacancyId} from "@/entities/ids";
 import {isApplicationStatus, isValidDate} from "@/types";
-import {toCreateApplicationDto} from "@/shared";
 
 export async function createApplication(formData: FormData) {
     const status = formData.get('status') as unknown;

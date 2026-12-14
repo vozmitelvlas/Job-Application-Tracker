@@ -1,6 +1,5 @@
 import type {ApplicationId, VacancyId} from "@/entities/ids.ts";
 import {formatDate} from "@/shared";
-import {ApplicationDto} from "../../../../shared";
 
 export type ApplicationStatus =
     | 'sent'
