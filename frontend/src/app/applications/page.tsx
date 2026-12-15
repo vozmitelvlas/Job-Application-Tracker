@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic';
+
 import {ApplicationForm} from "@/app/applications/ApplicationForm/ApplicationForm";
 import {ApplicationList} from "@/app/applications/ApplicationList/ApplicationList";
 import {Header} from "@/app/applications/Header/Header";
