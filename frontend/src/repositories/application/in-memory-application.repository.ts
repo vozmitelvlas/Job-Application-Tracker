@@ -3,7 +3,7 @@ import {mockApplications} from "@/data";
 import {ApplicationId} from "@/entities/ids";
 import {ApplicationRepository} from "@/repositories/application/application.repository.interface";
 
-class InMemoryApplicationRepository implements ApplicationRepository {
+export class InMemoryApplicationRepository implements ApplicationRepository {
     private applications: Application[];
 
     constructor() {

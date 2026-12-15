@@ -1,4 +1,4 @@
-import {ApplicationDto} from "../../../shared";
+import {ApplicationDto} from "../../../shared/types.js";
 
 export const mockApplications: ApplicationDto[] = [
     {
@@ -6,7 +6,7 @@ export const mockApplications: ApplicationDto[] = [
         vacancy_id: '11',
         status: {
             status: 'interview',
-            stage: 2,
+            stage: 999,
             interview_at: '2026-11-28T00:00:00.000Z',
         },
         created_at: '2026-11-28T00:00:00.000Z',

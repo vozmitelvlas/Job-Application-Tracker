@@ -1,7 +1,7 @@
 import {FastifyInstance} from "fastify";
-import {ApplicationController} from "../controllers/application.controller";
-import {ApplicationService} from "../services/application.service";
-import {InMemoryApplicationRepository} from "../repositories/application.repository";
+import {ApplicationService} from "../services/application.service.js";
+import {ApplicationController} from "../controllers/application.controller.js";
+import {InMemoryApplicationRepository} from "../repositories/application.repository.js";
 
 export async function applicationRoutes(app: FastifyInstance) {
     const repository = new InMemoryApplicationRepository();

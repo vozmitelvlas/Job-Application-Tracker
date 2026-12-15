@@ -1,11 +1,11 @@
 import {FastifyReply, FastifyRequest} from "fastify";
-import {ApplicationService} from "../services/application.service";
+import {ApplicationService} from "../services/application.service.js";
 import {
     ApplicationStatusSchema,
     CreateApplicationDto,
     CreateApplicationSchema,
     IdApplicationSchema
-} from "../../../shared";
+} from "../../../shared/index.js";
 
 export class ApplicationController {
     constructor(

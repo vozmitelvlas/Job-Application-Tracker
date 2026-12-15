@@ -1,5 +1,5 @@
-import {IApplicationRepository} from "../repositories/IApplicationRepository";
-import {ApplicationDto, ApplicationStatusDto, CreateApplicationDto} from "../../../shared";
+import {IApplicationRepository} from "../repositories/IApplicationRepository.js";
+import {ApplicationDto, ApplicationStatusDto, CreateApplicationDto} from "../../../shared/types.js";
 
 export class ApplicationService {
     constructor(

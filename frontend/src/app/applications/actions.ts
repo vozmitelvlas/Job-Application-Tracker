@@ -2,7 +2,7 @@
 import {VacancyId} from "@/entities/ids";
 import {revalidatePath} from 'next/cache';
 import {ApplicationState} from "@/entities";
-import {apiApplicationRepository} from "@/repositories";
+import {repository} from "@/repositories";
 import {isApplicationStatus, isValidDate} from "@/types";
 
 export async function createApplication(formData: FormData) {
@@ -56,7 +56,7 @@ export async function createApplication(formData: FormData) {
             break;
     }
 
-    await apiApplicationRepository.save({
+    await repository.save({
         status: state,
         vacancyId: '9' as VacancyId,
     });

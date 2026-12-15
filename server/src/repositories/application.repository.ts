@@ -1,6 +1,6 @@
-import {ApplicationStatusDto, ApplicationDto} from "../../../shared";
+import {ApplicationStatusDto, ApplicationDto} from "../../../shared/types.js";
 import {mockApplications} from "../data/mockApplications.js";
-import {IApplicationRepository} from "./IApplicationRepository";
+import {IApplicationRepository} from "./IApplicationRepository.js";
 
 export class InMemoryApplicationRepository implements IApplicationRepository {
     private applications: ApplicationDto[];

@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {ApplicationSchema, ApplicationStatusSchema, CreateApplicationSchema} from "./schemas/application.schema";
+import {ApplicationSchema, ApplicationStatusSchema, CreateApplicationSchema} from "./schemas/application.schema.js";
 
 type ForbiddenObjects = | Date | never[] | ((...args: never[]) => never);
 

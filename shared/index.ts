@@ -1,2 +1,2 @@
-export * from "./schemas/application.schema";
-export * from "./types";
+export * from "./schemas/application.schema.js";
+export * from "./types.js";
