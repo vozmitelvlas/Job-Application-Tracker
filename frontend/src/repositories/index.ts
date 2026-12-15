@@ -1,2 +1,2 @@
-export * from './application/api-application.repository';
+export {repository} from "./application";
 export * from "./company";

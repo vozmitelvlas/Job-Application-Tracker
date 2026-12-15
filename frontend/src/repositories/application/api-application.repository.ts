@@ -1,11 +1,14 @@
-import {Application, CreateApplication} from "@/entities";
 import {ApplicationId} from "@/entities/ids";
-import {ApplicationRepository} from "@/repositories/application/application.repository.interface";
+import {Application, CreateApplication} from "@/entities";
 import {toApplication, toCreateApplicationDto} from "@/shared";
+import {ApplicationRepository} from "./application.repository.interface";
 
-class ApiApplicationRepository implements ApplicationRepository {
+export class ApiApplicationRepository implements ApplicationRepository {
+    constructor(private readonly baseUrl: string) {
+    }
+
     async getAll(): Promise<Application[]> {
-        const res = await fetch('http://localhost:3001/api/applications');
+        const res = await fetch(`${this.baseUrl}/api/applications`);
 
         const applicationsDto = await res.json();
 
@@ -13,7 +16,7 @@ class ApiApplicationRepository implements ApplicationRepository {
     }
 
     async getById(id: ApplicationId): Promise<Application | undefined> {
-        const res = await fetch(`http://localhost:3001/api/applications/${id}`);
+        const res = await fetch(`${this.baseUrl}/api/applications/${id}`);
 
         const applicationDto = await res.json();
 
@@ -24,7 +27,7 @@ class ApiApplicationRepository implements ApplicationRepository {
 
         const dto = toCreateApplicationDto(app);
 
-        await fetch(`http://localhost:3001/api/applications`, {
+        await fetch(`${this.baseUrl}/api/applications`, {
             method: 'POST',
             headers: {
                 "Content-Type": 'application/json'
@@ -34,8 +37,8 @@ class ApiApplicationRepository implements ApplicationRepository {
     }
 
     async remove(id: ApplicationId): Promise<void> {
-        await fetch(`http://localhost:3001/api/applications/${id}`);
+        await fetch(`${this.baseUrl}/api/applications/${id}`, {
+            method: 'DELETE',
+        });
     }
 }
-
-export const apiApplicationRepository = new ApiApplicationRepository();
