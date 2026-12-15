@@ -4,7 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "lint": "npm run lint --prefix frontend && npm run lint --prefix server",
+    "typecheck": "npm run typecheck --prefix frontend && npm run typecheck --prefix server",
+    "test": "npm test --prefix frontend",
+    "build": "npm run build --prefix frontend && npm run build --prefix server"
   },
   "repository": {
     "type": "git",
@@ -19,7 +22,6 @@
   },
   "homepage": "https://github.com/vozmitelvlas/Job-Application-Tracker#readme",
   "dependencies": {
-    "@fastify/cors": "^11.4.3",
     "zod": "^4.6.7"
   }
 }
