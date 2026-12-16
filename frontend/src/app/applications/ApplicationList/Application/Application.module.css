@@ -1,0 +1,72 @@
+.application {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+}
+
+.applicationContent {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.applicationStatus {
+    display: flex;
+    gap: 10px;
+
+    .rejected {
+        color: var(--red);
+    }
+
+    .offer {
+        color: var(--green);
+    }
+
+    .sent {
+        color: var(--blue);
+    }
+
+    .interview {
+        color: var(--purple);
+    }
+
+    .withdrawn {
+        color: var(--gray);
+    }
+}
+
+.applicationStatusStyled {
+    span {
+        padding: 5px 10px;
+        position: relative;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 600;
+
+        &.sent {
+            background-color: var(--blue-bg);
+            color: var(--blue);
+        }
+
+        &.interview {
+            background-color: var(--purple-bg);
+            color: var(--purple);
+        }
+
+        &.rejected {
+            background-color: var(--red-bg);
+            color: var(--red);
+        }
+
+        &.offer {
+            background-color: var(--green-bg);
+            color: var(--green);
+        }
+
+        &.withdrawn {
+            background-color: var(--gray-bg);
+            color: var(--main-text);
+        }
+    }
+}

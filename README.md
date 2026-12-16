@@ -1,3 +1,5 @@
+![CI](https://github.com/vozmitelvlas/Job-Application-Tracker/actions/workflows/ci.yml/badge.svg)
+
 # Job Application Tracker
 
 A web application for organizing and managing job applications. It allows users to keep track of their interactions
@@ -50,9 +52,8 @@ npm run dev
 
 ## First Screen Preview
 
-![img.png](public/img.png)
+![img.png](docs/screenshots/img.png)
 
 ## Metrics
 
 A dedicated section for tracking application performance and quality.
-# Job Application Tracker
