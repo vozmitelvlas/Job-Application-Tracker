@@ -3,7 +3,7 @@ import {describe, it, expect} from 'vitest';
 import {ApplicationDto} from '../../../../shared';
 
 describe('toApplication', () => {
-    it('should correctly map an application with sent status', () => {
+    it('should correctly map an applications with sent status', () => {
         const dto: ApplicationDto = {
             id: '1',
             vacancy_id: '1',
@@ -25,7 +25,7 @@ describe('toApplication', () => {
         });
     });
 
-    it('should correctly map an application with offer status', () => {
+    it('should correctly map an applications with offer status', () => {
         const dto: ApplicationDto = {
             id: '2',
             vacancy_id: '2',

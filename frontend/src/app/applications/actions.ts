@@ -10,7 +10,7 @@ export async function createApplication(formData: FormData) {
     const createdAt = formData.get('createdAt') as unknown;
 
     if (!isApplicationStatus(status)) {
-        throw new Error('Invalid application status');
+        throw new Error('Invalid applications status');
     }
 
     if (!isValidDate(createdAt)) {

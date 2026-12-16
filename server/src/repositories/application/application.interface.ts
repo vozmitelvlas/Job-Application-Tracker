@@ -1,6 +1,6 @@
-import {ApplicationDto, ApplicationStatusDto, CreateApplicationDto} from "../../../shared/index.js";
+import {ApplicationDto, ApplicationStatusDto, CreateApplicationDto} from "../../../../shared/index.js";
 
-export interface IApplicationRepository {
+export interface ApplicationInterface {
     getAll(): Promise<ApplicationDto[]>;
 
     getById(id: string): Promise<ApplicationDto | undefined>;

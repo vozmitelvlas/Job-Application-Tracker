@@ -15,7 +15,7 @@ export const ApplicationForm = () => {
                         name="status"
                         className="box"
                     >
-                        <option value="sent">Applied</option>
+                        <option value="sent">Sent</option>
                         <option value="interview">Interview</option>
                         <option value="rejected">Rejected</option>
                         <option value="withdrawn">Withdrawn</option>

@@ -7,7 +7,7 @@ import "./layout.css";
 
 export const metadata: Metadata = {
     title: "Response tracker",
-    description: "Platform for managing job application responses",
+    description: "Platform for managing job applications responses",
     metadataBase: new URL('http://localhost:3000'),
 };
 

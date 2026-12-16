@@ -1,23 +1,22 @@
+import dotenv from 'dotenv';
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
-import {applicationRoutes} from "./routes/application.routes.js";
+import {routes} from "./routes/index.js";
+
+dotenv.config({path: '.env'});
+
 
 const app = Fastify({
     logger: true
 });
 
 await app.register(cors, {
-    origin: [
-        'http://localhost:3000',
-        process.env.FRONTEND_URL,
-    ].filter((origin): origin is string => Boolean(origin)),
+    origin: process.env.FRONTEND_URL
 });
 
-app.register(applicationRoutes, {
-    prefix: '/api',
-});
+app.register(routes);
 
-const port = Number(process.env.PORT) || 3001;
+const port = Number(process.env.PORT);
 
 // Run the server!
 app.listen({port, host: '0.0.0.0'}, function (err, address) {
