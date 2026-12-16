@@ -58,6 +58,16 @@ npm run dev
 
 A dedicated section for tracking application performance and quality.
 
+## Deploy 
+
+### Environments
+
+| Environment | URL                                                                   | Run / Deployment Method                                              | Environment Variables                   |
+| ----------- | --------------------------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------- |
+| Local       | `http://localhost:3000` (Frontend), `http://localhost:3001` (Backend) | `npm run dev`                                                        | Frontend: API_URL; Backend: PORT, FRONTEND_URL |
+| Preview     | Not configured                                                        | Not Configured                                                         | Not Configured           |
+| Production  | api serivce - https://response-tracker-api.onrender.com/ forntend service - https://response-tracker-1-0-1.onrender.com/                     | Frontend: Docker image from GHCR; Backend: Node.js service on Render | Frontend: API_URL; Backend: PORT, FRONTEND_URL            |
+
 ## Frontend Rollback
 
 To restore the previous stable version:
