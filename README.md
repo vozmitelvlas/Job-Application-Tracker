@@ -57,3 +57,31 @@ npm run dev
 ## Metrics
 
 A dedicated section for tracking application performance and quality.
+
+## Frontend Rollback
+
+To restore the previous stable version:
+
+1. Identify the previous stable Docker image tag in GHCR.
+    
+2. Open the Frontend service in Render.
+    
+3. Update the Docker Image configuration to use the previous image tag.
+    
+4. Save the changes and trigger a deployment.
+    
+5. Wait for the deployment to complete.
+    
+6. Open the application and verify that the previous version has been restored.
+    
+
+Example:
+
+- Current version: `ghcr.io/vozmitelvlas/response-tracker:1.1.0`
+    
+- Previous version: `ghcr.io/vozmitelvlas/response-tracker:1.0.1`
+    
+
+The Backend does not need to be rolled back if the previous Frontend version is compatible with the current API.
+
+(In a team environment, the Render Workspace is owned by the organization or project owner.)
